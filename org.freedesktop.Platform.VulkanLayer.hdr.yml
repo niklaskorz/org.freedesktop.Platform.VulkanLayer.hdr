@@ -1,0 +1,50 @@
+id: org.freedesktop.Platform.VulkanLayer.hdr
+branch: "25.08"
+runtime: org.freedesktop.Platform
+runtime-version: "25.08"
+sdk: org.freedesktop.Sdk
+build-extension: true
+separate-locales: false
+appstream-compose: false
+sdk-extensions:
+  - org.freedesktop.Sdk.Compat.i386
+  - org.freedesktop.Sdk.Extension.toolchain-i386
+build-options:
+  prefix: /usr/lib/extensions/vulkan/hdr
+  prepend-path: /usr/lib/extensions/vulkan/hdr/bin
+  strip: true
+
+modules:
+  - name: vkhdr
+    buildsystem: meson
+    build-options:
+      libdir: lib/x86_64-linux-gnu
+    sources: &vkhdr-sources
+      - type: git
+        url: https://github.com/Zamundaaa/VK_hdr_layer.git
+        commit: 303e0c69e1d33acd95158d92b1fc652fb5b85399
+        x-checker-data:
+          type: git
+          is-main-source: true
+
+  - name: vkhdr-32bit
+    buildsystem: meson
+    build-options:
+      prepend-pkg-config-path: /app/lib32/pkgconfig:/usr/lib/i386-linux-gnu/pkgconfig
+      append-path: /usr/lib/sdk/toolchain-i386/bin
+      env:
+        CC: ccache i686-unknown-linux-gnu-gcc
+        CXX: ccache i686-unknown-linux-gnu-g++
+      libdir: lib/i386-linux-gnu
+    sources: *vkhdr-sources
+
+  - name: metadata
+    buildsystem: simple
+    build-commands:
+      - install -Dm644 --target-directory=${FLATPAK_DEST}/share/metainfo ${FLATPAK_ID}.metainfo.xml
+      - appstreamcli compose --components=${FLATPAK_ID} --prefix=/ --origin=${FLATPAK_ID}
+        --result-root=${FLATPAK_DEST} --data-dir=${FLATPAK_DEST}/share/app-info/xmls
+        ${FLATPAK_DEST}
+    sources:
+      - type: file
+        path: org.freedesktop.Platform.VulkanLayer.hdr.metainfo.xml

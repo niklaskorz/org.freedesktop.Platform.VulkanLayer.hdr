@@ -3,6 +3,7 @@
 [VK_hdr_layer](https://github.com/Zamundaaa/VK_hdr_layer) packaged for Flatpak so you can enjoy HDR in your Heroic/Steam games inside Flatpak.
 This is only needed if you are using Nvidia drivers, which do not yet implement `VK_EXT_swapchain_colorspace`.
 Mesa implements all required extensions directly and does not need this layer.
+If you do not run Heroic or Steam through Flatpak, make sure to install your distribution's package for `VK_hdr_layer` instead!
 
 ## Setup
 

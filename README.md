@@ -1,3 +1,6 @@
+> [!IMPORTANT]  
+> Starting with Nvidia driver version 595, this layer is not needed anymore. If possible, update your drivers instead of installing this layer.
+
 # Vulkan Wayland HDR WSI Layer for Flatpak
 
 [VK_hdr_layer](https://github.com/Zamundaaa/VK_hdr_layer) packaged for Flatpak so you can enjoy HDR in your Heroic/Steam games inside Flatpak.
